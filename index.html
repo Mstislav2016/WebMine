@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HALF-LIFE — Black Mesa (Browser)</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- Vignette / damage flash -->
+  <div id="vignette"></div>
+  <div id="damage-flash"></div>
+  <div id="cascade-flash"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"><span class="ch t"></span><span class="ch b"></span><span class="ch l"></span><span class="ch r"></span><span class="ch c"></span></div>
+
+    <div id="suit-panel">
+      <div class="suit-title">HEV MARK IV</div>
+      <div class="suit-row"><span class="led" id="led-health"></span><span>VITALS</span></div>
+      <div class="suit-row"><span class="led" id="led-armor"></span><span>ARMOR</span></div>
+      <div class="suit-row"><span class="led" id="led-bio"></span><span>BIOHAZARD</span></div>
+      <div class="suit-row"><span class="led" id="led-rad"></span><span>RADIATION</span></div>
+      <div class="suit-row"><span class="led" id="led-thermal"></span><span>THERMAL</span></div>
+      <div class="suit-bar"><div id="suit-bar-fill"></div></div>
+    </div>
+
+    <div id="bottom-left">
+      <div class="stat"><span class="stat-icon health-icon">+</span><span id="health-value">100</span></div>
+      <div class="stat"><span class="stat-icon armor-icon">&#9678;</span><span id="armor-value">0</span></div>
+    </div>
+
+    <div id="weapon-slots">
+      <div class="slot" data-slot="1" data-wid="crowbar"><b>1</b><i>ЛОМ</i></div>
+      <div class="slot" data-slot="2" data-wid="pistol"><b>2</b><i>9ММ</i></div>
+      <div class="slot" data-slot="3" data-wid="shotgun"><b>3</b><i>ДРОБ</i></div>
+      <div class="slot" data-slot="4" data-wid="mp5"><b>4</b><i>MP5</i></div>
+      <div class="slot" data-slot="5" data-wid="grenade"><b>5</b><i>ГРАН</i></div>
+      <div class="slot" data-slot="6" data-wid="rpg"><b>6</b><i>РПГ</i></div>
+    </div>
+
+    <div id="bottom-right">
+      <div class="ammo-main"><span id="clip-value">0</span><span class="ammo-sep">/</span><span id="reserve-value">0</span></div>
+      <div id="weapon-name">ЛОМ</div>
+      <div id="grenade-count"></div>
+      <div id="mode-line"><span id="spec-mode">REFL: MICRO</span><span id="fps-line"></span></div>
+    </div>
+
+    <div id="objective-box">
+      <div class="obj-label">CURRENT OBJECTIVE</div>
+      <div id="objective-text"></div>
+    </div>
+
+    <div id="subtitle"></div>
+    <div id="interact-prompt"></div>
+    <div id="notification"></div>
+    <div id="damage-dir"></div>
+    <div id="location-tag">BLACK MESA RESEARCH FACILITY // SECTOR C</div>
+    <div id="crosshair-hit"></div>
+  </div>
+
+  <!-- Main Menu -->
+  <div id="menu" class="overlay">
+    <div class="menu-inner">
+      <div class="lambda-badge">&#955;</div>
+      <h1>HALF-LIFE</h1>
+      <div class="subtitle-menu">BLACK MESA RESEARCH FACILITY &mdash; ANOMALOUS MATERIALS</div>
+      <div class="menu-note">Браузерная реконструкция оригинальной игры (1998). Текстуры, звук и модели созданы процедурно. Отражения света намеренно сделаны минимально маленькими.</div>
+      <button id="btn-start" class="hl-btn">НАЧАТЬ СМЕНУ / START</button>
+      <div class="controls-grid">
+        <div><b>W A S D</b> движение</div><div><b>МЫШЬ</b> обзор</div>
+        <div><b>ЛКМ</b> огонь / удар</div><div><b>ПКМ</b> альт. огонь / прицел</div>
+        <div><b>E</b> взаимодействие</div><div><b>R</b> перезарядка</div>
+        <div><b>1-6 / КОЛЕСО</b> оружие</div><div><b>G</b> граната</div>
+        <div><b>F</b> фонарик</div><div><b>CTRL / C</b> присесть</div>
+        <div><b>SHIFT</b> бег</div><div><b>SPACE</b> прыжок</div>
+        <div><b>ESC</b> пауза</div><div><b>V</b> режим отражений</div>
+      </div>
+      <div class="menu-footer">Recommended: headphones · click to lock pointer</div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="overlay hidden">
+    <div class="menu-inner small">
+      <h2>ПАУЗА</h2>
+      <button id="btn-resume" class="hl-btn">ПРОДОЛЖИТЬ</button>
+      <button id="btn-restart" class="hl-btn secondary">НАЧАТЬ ЗАНОВО</button>
+    </div>
+  </div>
+
+  <!-- Death -->
+  <div id="death" class="overlay hidden">
+    <div class="menu-inner small">
+      <h2 class="red">ВЫ ПОГИБЛИ</h2>
+      <div class="subtitle-menu">GORDON FREEMAN // HEV SUIT FLATLINE</div>
+      <button id="btn-respawn" class="hl-btn">ВОЗРОДИТЬСЯ</button>
+    </div>
+  </div>
+
+  <!-- Ending -->
+  <div id="ending" class="overlay hidden">
+    <div class="menu-inner small">
+      <div class="lambda-badge">&#955;</div>
+      <h2>UNFORESEEN CONSEQUENCES</h2>
+      <div class="ending-text" id="ending-text"></div>
+      <button id="btn-again" class="hl-btn">ПРОЙТИ ЕЩЁ РАЗ</button>
+    </div>
+  </div>
+
+  <div id="loading" class="overlay hidden">
+    <div class="menu-inner small">
+      <h2>LOADING SECTOR C...</h2>
+      <div class="loading-bar"><div id="loading-bar-fill"></div></div>
+      <div id="loading-status">ИНИЦИАЛИЗАЦИЯ HEV MARK IV...</div>
+      <div class="loading-tip">Совет: клавиша V переключает размер световых отражений — по умолчанию они совсем маленькие.</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
