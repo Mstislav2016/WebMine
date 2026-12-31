@@ -442,8 +442,8 @@ class NPC {
     if (this.talkCd <= 0 && d < 9 && !game.cascade) {
       this.talkCd = 9 + Math.random() * 12;
       const lines = this.def.type === 'scientist'
-        ? ['Gordon, you are back! Thank god.', 'The sample must be placed in the spectrometer.', 'We are not prepared for this...']
-        : ['Freeman? Is that you?', 'Get to the tram, we are leaving!', 'Stay close, it is not safe out there.'];
+        ? ['Spectrometer readings are off the chart.', 'The sample has to go into the chamber, not the cart.', 'We ran this analysis a hundred times without incident.']
+        : ['Sector is not secure. Stay behind me.', 'Charger on the wall there will top up your suit.', 'If the bulkhead jams, there is always a button nearby.'];
       game.say(this.def.type === 'scientist' ? 'НАУЧНЫЙ СОТРУДНИК' : 'ОХРАННИК', lines[Math.floor(Math.random() * lines.length)]);
     }
     // flee after cascade
@@ -1332,7 +1332,7 @@ export class Game {
       <span class="dim">Сектор C: карантин. Further evaluation pending.</span>`;
     $('ending').classList.remove('hidden');
     if (document.pointerLockElement) document.exitPointerLock();
-    this.say('G-MAN', 'Time to get up, Mr. Freeman. The right man in the wrong place can make all the difference in the world.');
+    this.say('G-MAN', 'Time to get up, Mr. Freeman. You have done... adequately. Further evaluation will follow.');
   }
 
   onCascade() {
