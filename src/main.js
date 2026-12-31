@@ -1271,7 +1271,7 @@ export class Game {
     if (!p.alive || this.won) return;
     let dmg = amount;
     if (p.armor > 0) {
-      const absorbed = Math.min(p.armor, dmg * 0.8);
+      const absorbed = Math.min(p.armor, dmg * 0.85);
       p.armor = Math.max(0, p.armor - absorbed);
       dmg -= absorbed;
     }
@@ -1546,7 +1546,7 @@ export class Game {
     // passive regen-ish: HEV auto-heal is not in HL1, but toxic damage applies
     if (this.inWater) {
       this._toxicTick = (this._toxicTick || 0) - dt;
-      if (this._toxicTick <= 0) { this._toxicTick = 1.2; this.damagePlayer(6, new THREE.Vector3(0, 0, 1), 'toxic'); }
+      if (this._toxicTick <= 0) { this._toxicTick = 1.6; this.damagePlayer(4, new THREE.Vector3(0, 0, 1), 'toxic'); }
     }
     // health LED pulse
     if (this.player.health < 25 && Math.floor(this.time * 2) % 2 === 0 && this.started) {

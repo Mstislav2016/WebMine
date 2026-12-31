@@ -10,7 +10,7 @@
     "check": "npm run check:level && npm run check:shader && npm run check:game",
     "check:level": "node tools/headless-check.mjs",
     "check:shader": "node tools/shader-check.mjs",
-    "check:game": "node tools/simulate.mjs"
+    "check:game": "node tools/simulate.mjs && node tools/muzzle-test.mjs"
   },
   "dependencies": {
     "three": "^0.188.0"

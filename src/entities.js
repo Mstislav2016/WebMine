@@ -46,12 +46,12 @@ export const ENEMY_DEFS = {
     attackRate: 1.6, sight: 16, sound: 'zombie', meleeReach: 2.0,
   },
   houndeye: {
-    name: 'Houndeye', hp: 38, height: 0.75, radius: 0.5, speed: 2.2, damage: 26,
+    name: 'Houndeye', hp: 38, height: 0.75, radius: 0.5, speed: 2.1, damage: 20,
     attackRate: 2.6, sight: 14, sound: 'houndeye', blast: 4.5,
   },
   alienslave: {
-    name: 'Alien Slave', hp: 75, height: 1.85, radius: 0.45, speed: 2.0, damage: 20,
-    attackRate: 0.9, sight: 24, sound: 'splat', ranged: 16,
+    name: 'Alien Slave', hp: 75, height: 1.85, radius: 0.45, speed: 2.0, damage: 16,
+    attackRate: 1.5, sight: 24, sound: 'splat', ranged: 16,
   },
 };
 

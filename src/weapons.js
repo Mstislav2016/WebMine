@@ -300,16 +300,21 @@ export class WeaponSystem {
     return true;
   }
 
+  // Muzzle position in the MAIN scene. The view model lives in its own scene, so
+  // instead of reading its world matrix we re-apply the camera transform to the
+  // authored local muzzle offset (plus the current recoil/bob pose of the model).
   worldMuzzle(out) {
-    const model = this.models[this.current];
-    const p = this.muzzleLocal[this.current];
-    out.set(p[0], p[1], p[2] - 0.0);
-    model.localToWorld(out);
-    // The view scene is not attached to the main camera; mirror camera transform
     const cam = this.camera;
-    out.sub(this.viewCam.position).add(cam.position);
-    const dir = new THREE.Vector3().subVectors(out, this.viewCam.position).normalize();
-    return { pos: out, dir };
+    const p = this.muzzleLocal[this.current];
+    const model = this.models[this.current];
+    // model.position already carries basePos + bob/recoil offsets
+    out.set(p[0] + model.position.x, p[1] + model.position.y, p[2] + model.position.z);
+    out.applyQuaternion(model.quaternion);
+    out.applyQuaternion(cam.quaternion);
+    out.add(cam.position);
+    if (!this._muzzleDir) this._muzzleDir = new THREE.Vector3();
+    this._muzzleDir.set(0, 0, -1).applyQuaternion(cam.quaternion);
+    return { pos: out, dir: this._muzzleDir };
   }
 
   tryFire(game, now, isAlt) {
